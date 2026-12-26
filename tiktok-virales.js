@@ -24,6 +24,7 @@
 
   const frame = carousel.querySelector("#tiktok-frame");
   const counter = carousel.querySelector("#tiktok-counter");
+  const dots = Array.from(carousel.querySelectorAll("[data-tiktok-dot]"));
   const title = carousel.querySelector("#tiktok-current-title");
   const previous = carousel.querySelector("[data-tiktok-previous]");
   const next = carousel.querySelector("[data-tiktok-next]");
@@ -49,6 +50,15 @@
     frame.replaceChildren(iframe);
     title.textContent = video.title;
     counter.textContent = (currentIndex + 1) + " de " + videos.length;
+    dots.forEach((dot, index) => {
+      const isActive = index === currentIndex;
+      dot.classList.toggle("is-active", isActive);
+      if (isActive) {
+        dot.setAttribute("aria-current", "step");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
+    });
     carousel.setAttribute("aria-label", "Carrusel de TikToks. Vídeo " + (currentIndex + 1) + " de " + videos.length + ": " + video.title);
   }
 
@@ -56,6 +66,13 @@
     currentIndex = (currentIndex + direction + videos.length) % videos.length;
     renderVideo();
   }
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      currentIndex = Number(dot.dataset.tiktokDot);
+      renderVideo();
+    });
+  });
 
   previous.addEventListener("click", () => goTo(-1));
   next.addEventListener("click", () => goTo(1));
