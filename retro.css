@@ -1,12 +1,12 @@
-/* Retro minimalista: papel, tinta y detalles de ordenador clásico */
+/* Retro minimalista en modo oscuro */
 :root {
-  color-scheme: light;
-  --paper: #f4f0e5;
-  --paper-deep: #ebe5d6;
-  --ink: #292d25;
-  --muted: #6b7062;
-  --accent: #65764d;
-  --line: #d7d0bd;
+  color-scheme: dark;
+  --paper: #171915;
+  --paper-deep: #20231d;
+  --ink: #e9e7dc;
+  --muted: #a4a596;
+  --accent: #a8b987;
+  --line: #383d32;
   --mono: "Courier New", Courier, monospace;
   --serif: Georgia, "Times New Roman", serif;
 }
@@ -18,7 +18,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   font-family: var(--mono);
-  background-image: linear-gradient(rgba(41,45,37,.025) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(230,235,215,.025) 1px, transparent 1px);
   background-size: 100% 6px;
 }
 a { color: inherit; }
@@ -28,7 +28,7 @@ a:focus-visible { outline: 2px dashed var(--accent); outline-offset: 5px; }
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(244,240,229,.96);
+  background: rgba(23,25,21,.96);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(8px);
 }
@@ -41,12 +41,11 @@ a:focus-visible { outline: 2px dashed var(--accent); outline-offset: 5px; }
 }
 .brand {
   color: var(--ink);
-  font-size: 1.3rem;
+  font-size: .95rem;
   font-weight: 700;
-  letter-spacing: -.08em;
+  letter-spacing: .025em;
   text-decoration: none;
 }
-.brand span { color: var(--accent); }
 .site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .site-nav a {
   padding: 9px 12px;
@@ -109,9 +108,9 @@ h1 span { color: var(--accent); }
   justify-self: center;
   margin: 0;
   padding: 12px;
-  background: #fffdf7;
+  background: #20231d;
   border: 1px solid var(--line);
-  box-shadow: 7px 7px 0 #d9d2c1;
+  box-shadow: 7px 7px 0 #10120f;
 }
 .portrait { display: block; width: 100%; max-height: 520px; object-fit: contain; }
 .portrait-frame figcaption {
@@ -157,7 +156,7 @@ h2 { font-size: clamp(2.5rem, 5vw, 4.1rem); }
   padding: 25px;
   background: var(--paper-deep);
   border: 1px solid var(--line);
-  box-shadow: 5px 5px 0 #ded7c6;
+  box-shadow: 5px 5px 0 #10120f;
 }
 .support-card .mini-label { margin-bottom: 30px; }
 .payment-label { color: var(--muted); font-size: .78rem; }
