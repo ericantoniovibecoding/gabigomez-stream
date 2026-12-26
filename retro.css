@@ -305,3 +305,7 @@ h1 span {
   font-size: 13px;
   line-height: 1.6;
 }
+
+/* GIF de donaciones */
+.donation-gif { width: min(100%, 310px); margin: 0 auto 24px; padding: 9px; border: 1px solid rgba(251,191,36,.24); border-radius: 26px; background: rgba(255,255,255,.045); box-shadow: 0 24px 80px rgba(0,0,0,.42), 0 0 55px rgba(251,191,36,.08); overflow: hidden; box-sizing: border-box; }
+.donation-gif img { display: block; width: 100%; height: auto; border-radius: 19px; }
