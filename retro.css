@@ -314,3 +314,9 @@ h1 span {
 #apoyo .mp-card { width: min(100%, 380px); box-sizing: border-box; margin: 0 auto; justify-content: center; padding: 18px 22px; border: 1px solid rgba(251,191,36,.38); border-radius: 22px; background: rgba(251,191,36,.06); box-shadow: 0 8px 30px rgba(0,0,0,.18), 0 0 22px rgba(251,191,36,.08); }
 #apoyo .mp-details { text-align: center; }
 #apoyo .payment-alias { display: block; margin-top: 4px; }
+
+/* Alias y SVG sin recuadro, centrados bajo el GIF */
+#apoyo .support-card { background: transparent; border: 0; box-shadow: none; padding: 0; }
+#apoyo .mp-card { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; margin: 0 auto; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+#apoyo .mp-mark { flex: 0 0 auto; }
+#apoyo .mp-details { align-items: center; text-align: center; }
