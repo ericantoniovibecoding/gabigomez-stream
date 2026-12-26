@@ -175,10 +175,11 @@ a:focus-visible{
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
-/* Neon arcade palette */
+/* Neon arcade palette + full-width layout */
 :root{color-scheme:dark;--bg:#080512;--panel:#151027;--text:#f7f0ff;--muted:#b9a9d8;--purple:#ff3df2;--lime:#39ffce}
+html,body{min-height:100%;margin:0}
 body{color:var(--text);background-color:#080512;background-image:linear-gradient(rgba(57,255,206,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(57,255,206,.055) 1px,transparent 1px),radial-gradient(ellipse at 50% 0%,rgba(255,61,242,.19),transparent 55%);background-size:28px 28px,28px 28px,auto}
-.wrap{background:rgba(12,8,27,.9);border-color:rgba(57,255,206,.35);box-shadow:0 0 28px rgba(255,61,242,.12),inset 0 0 35px rgba(57,255,206,.035)}
+.wrap{width:100%;min-height:100vh;margin:0;padding:0 clamp(16px,4vw,48px);background:rgba(12,8,27,.9);border:0;box-shadow:none}
 header,footer{border-color:rgba(57,255,206,.5)}
 nav a{color:#e9ddff;background:#17102a;border:1px solid #8e42a8;box-shadow:0 0 7px rgba(255,61,242,.25);text-shadow:0 0 7px rgba(255,61,242,.6)}
 nav a:first-child,nav a:nth-child(2),nav a:last-child{color:#e9ddff}
@@ -200,3 +201,4 @@ h2,.info-card h2,.support-block h2{color:#ff8cf7;text-shadow:0 0 9px rgba(255,61
 .support-block .mp-card{background:#110c22;border:1px solid rgba(57,255,206,.55)}
 .mp-label{color:#b9a9d8}.mp-alias{color:#39ffce;text-shadow:0 0 8px rgba(57,255,206,.6)}
 a:focus-visible{outline:2px dashed #39ffce;outline-offset:4px}::selection{color:#080512;background:#39ffce}
+@media(max-width:720px){.wrap{width:100%;padding:0 14px}}
