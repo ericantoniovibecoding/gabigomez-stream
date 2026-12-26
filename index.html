@@ -9,16 +9,13 @@
   <link rel="stylesheet" href="retro.css?v=2010-2">
 </head>
 <body>
-  <header class="site-header">
-    <div class="nav-wrap">
-      <nav class="site-nav" aria-label="Navegación principal">
-        <a href="#inicio">Inicio</a>
-        <a href="#redes">Mis redes</a>
-        <a href="#apoyo">Apoyar</a>
-        <a href="#colaboraciones">Colaboraciones</a>
-      </nav>
-    </div>
-  </header>
+  <nav class="section-rail" aria-label="Navegación por secciones">
+    <div class="rail-progress" aria-hidden="true"><span></span></div>
+    <a href="#inicio" aria-current="location"><i></i><span>Inicio</span></a>
+    <a href="#redes"><i></i><span>Mis redes</span></a>
+    <a href="#apoyo"><i></i><span>Apoyar</span></a>
+    <a href="#colaboraciones"><i></i><span>Colaboraciones</span></a>
+  </nav>
 
   <main>
     <section class="hero page-width" id="inicio">
@@ -78,32 +75,37 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="page-width footer-inner">
-      <span>Gabi Gómez</span>
-      <a href="#inicio">Volver arriba ↑</a>
-      <span>© <span id="year"></span></span>
-    </div>
-  </footer>
-
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-    const navLinks = document.querySelectorAll(".site-nav a");
-    const sections = document.querySelectorAll("main section[id]");
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            navLinks.forEach((link) => {
-              const active = link.getAttribute("href") === "#" + entry.target.id;
-              if (active) link.setAttribute("aria-current", "location");
-              else link.removeAttribute("aria-current");
-            });
-          }
-        });
-      }, { rootMargin: "-30% 0px -60% 0px" });
-      sections.forEach((section) => observer.observe(section));
+    const navLinks = [...document.querySelectorAll(".section-rail a")];
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const rail = document.querySelector(".section-rail");
+    let ticking = false;
+
+    function updateRail() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+      rail.style.setProperty("--scroll-progress", (progress * 100) + "%");
+
+      const marker = window.innerHeight * 0.42;
+      let activeId = sections[0]?.id;
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= marker) activeId = section.id;
+      });
+      navLinks.forEach((link) => {
+        if (link.hash === "#" + activeId) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+      ticking = false;
     }
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateRail);
+        ticking = true;
+      }
+    }, { passive: true });
+    window.addEventListener("resize", updateRail);
+    updateRail();
   </script>
 </body>
 </html>
