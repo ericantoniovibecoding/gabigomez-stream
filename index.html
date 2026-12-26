@@ -10,7 +10,7 @@
 </head>
 <body>
   <nav class="section-rail" aria-label="Navegación por secciones">
-    <a href="#inicio" aria-current="location"><i></i><span>Inicio</span></a>
+    <a href="#inicio"><i></i><span>Inicio</span></a>
     <a href="#redes"><i></i><span>Mis redes</span></a>
     <a href="#apoyo"><i></i><span>Apoyar</span></a>
     <a href="#colaboraciones"><i></i><span>Colaboraciones</span></a>
@@ -73,32 +73,5 @@
     </section>
   </main>
 
-  <script>
-    const navLinks = [...document.querySelectorAll(".section-rail a")];
-    const sections = [...document.querySelectorAll("main section[id]")];
-    let ticking = false;
-
-    function updateRail() {
-      const marker = window.innerHeight * 0.42;
-      let activeId = sections[0]?.id;
-      sections.forEach((section) => {
-        if (section.getBoundingClientRect().top <= marker) activeId = section.id;
-      });
-      navLinks.forEach((link) => {
-        if (link.hash === "#" + activeId) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-      ticking = false;
-    }
-
-    window.addEventListener("scroll", () => {
-      if (!ticking) {
-        window.requestAnimationFrame(updateRail);
-        ticking = true;
-      }
-    }, { passive: true });
-    window.addEventListener("resize", updateRail);
-    updateRail();
-  </script>
 </body>
 </html>
