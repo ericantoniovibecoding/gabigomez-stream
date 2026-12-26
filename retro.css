@@ -19,9 +19,7 @@ a:hover { color: #d0d5ff; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .page-width { width: min(1240px, calc(100% - 12vw)); margin-inline: auto; }
 main { width: 100%; margin: 0; padding: 0 0 48px; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
-.section-rail { --scroll-progress: 0%; position: fixed; z-index: 20; top: 50%; right: clamp(18px, 3vw, 48px); transform: translateY(-50%); display: flex; flex-direction: column; gap: 25px; padding: 18px 0 18px 22px; }
-.rail-progress { position: absolute; top: 18px; bottom: 18px; left: 3px; width: 2px; overflow: hidden; background: rgba(154,168,195,.25); }
-.rail-progress span { display: block; width: 100%; height: var(--scroll-progress); background: var(--accent); box-shadow: 0 0 12px rgba(166,176,255,.7); transition: height .12s linear; }
+.section-rail { position: fixed; z-index: 20; top: 50%; right: clamp(18px, 3vw, 48px); transform: translateY(-50%); display: flex; flex-direction: column; gap: 25px; padding: 18px 0 18px 22px; }
 .section-rail a { position: relative; display: flex; align-items: center; gap: 12px; color: #9aa8ba; font-size: 12px; font-weight: 650; letter-spacing: .02em; text-decoration: none; white-space: nowrap; }
 .section-rail a i { position: absolute; left: -22px; width: 8px; height: 8px; border: 1px solid #77839c; border-radius: 50%; background: var(--page); transition: height .25s ease, width .25s ease, background .25s ease, box-shadow .25s ease; }
 .section-rail a:hover, .section-rail a[aria-current="location"] { color: #fff; }
@@ -68,8 +66,6 @@ h2 { font-size: clamp(36px, 5vw, 58px); }
   .section-rail a span { display: block; }
   .section-rail a i, .section-rail a[aria-current="location"] i { position: static; width: 6px; height: 6px; border: 0; border-radius: 50%; transform: none; }
   .section-rail a[aria-current="location"] i { width: 18px; height: 6px; }
-  .rail-progress { top: auto; right: 18px; bottom: 3px; left: 18px; width: auto; height: 2px; }
-  .rail-progress span { width: var(--scroll-progress); height: 100%; }
 }
 @media (max-width: 560px) {
   .page-width, .content-section { width: calc(100% - 40px); }
