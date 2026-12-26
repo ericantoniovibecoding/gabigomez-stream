@@ -10,7 +10,6 @@
 </head>
 <body>
   <nav class="section-rail" aria-label="Navegación por secciones">
-    <div class="rail-progress" aria-hidden="true"><span></span></div>
     <a href="#inicio" aria-current="location"><i></i><span>Inicio</span></a>
     <a href="#redes"><i></i><span>Mis redes</span></a>
     <a href="#apoyo"><i></i><span>Apoyar</span></a>
@@ -77,14 +76,9 @@
   <script>
     const navLinks = [...document.querySelectorAll(".section-rail a")];
     const sections = [...document.querySelectorAll("main section[id]")];
-    const rail = document.querySelector(".section-rail");
     let ticking = false;
 
     function updateRail() {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
-      rail.style.setProperty("--scroll-progress", (progress * 100) + "%");
-
       const marker = window.innerHeight * 0.42;
       let activeId = sections[0]?.id;
       sections.forEach((section) => {
