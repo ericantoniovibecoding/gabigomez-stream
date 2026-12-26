@@ -309,3 +309,8 @@ h1 span {
 /* GIF de donaciones */
 .donation-gif { width: min(100%, 310px); margin: 0 auto 24px; padding: 9px; border: 1px solid rgba(251,191,36,.24); border-radius: 26px; background: rgba(255,255,255,.045); box-shadow: 0 24px 80px rgba(0,0,0,.42), 0 0 55px rgba(251,191,36,.08); overflow: hidden; box-sizing: border-box; }
 .donation-gif img { display: block; width: 100%; height: auto; border-radius: 19px; }
+
+/* Cartel de alias centrado en Donaciones */
+#apoyo .mp-card { width: min(100%, 380px); box-sizing: border-box; margin: 0 auto; justify-content: center; padding: 18px 22px; border: 1px solid rgba(251,191,36,.38); border-radius: 22px; background: rgba(251,191,36,.06); box-shadow: 0 8px 30px rgba(0,0,0,.18), 0 0 22px rgba(251,191,36,.08); }
+#apoyo .mp-details { text-align: center; }
+#apoyo .payment-alias { display: block; margin-top: 4px; }
