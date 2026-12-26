@@ -296,3 +296,12 @@ h1 span {
   .text-link:hover, .button-link:hover { color: #fff; background: #087bb8; border-color: #087bb8; }
   .portrait-frame { border-color: rgba(22,139,201,.28); }
 }
+
+
+/* Acceso a los horarios al final de la lista de redes */
+.schedule-item p {
+  margin: 9px 4px 0;
+  color: #a1a1aa;
+  font-size: 13px;
+  line-height: 1.6;
+}
