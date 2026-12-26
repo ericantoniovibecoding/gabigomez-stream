@@ -70,25 +70,21 @@
         <h2>TikToks virales</h2>
         <p class="section-intro">Una selección de mis vídeos más virales de TikTok</p>
       </div>
-      <div class="tiktok-grid" aria-label="Vídeos virales de TikTok">
-        <article class="tiktok-card">
-          <div class="tiktok-embed">
-            <iframe height="578" width="325" src="https://www.tiktok.com/player/v1/7653294790020205831?embed_from=webapp_share&amp;music_info=1&amp;description=1&amp;autoplay=1&amp;muted=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" title="soy ese 😔#memes #humor #fyp #clips #viral" allowfullscreen loading="lazy"></iframe>
+      <div class="tiktok-carousel" id="tiktok-carousel" role="region" aria-roledescription="carrusel" aria-label="Carrusel de TikToks" tabindex="0">
+        <div class="tiktok-stage">
+          <button class="tiktok-arrow tiktok-arrow-previous" type="button" data-tiktok-previous aria-label="Ver vídeo anterior" aria-controls="tiktok-frame">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="tiktok-player-card">
+            <div class="tiktok-player-frame" id="tiktok-frame" aria-live="polite"></div>
+            <p class="tiktok-current-title" id="tiktok-current-title">soy ese 😔</p>
           </div>
-          <h3 class="tiktok-card-title">soy ese 😔</h3>
-        </article>
-        <article class="tiktok-card">
-          <div class="tiktok-embed">
-            <iframe height="578" width="325" src="https://www.tiktok.com/player/v1/7648087829850934546?embed_from=webapp_share&amp;music_info=1&amp;description=1&amp;autoplay=1&amp;muted=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" title="bro?? #viral #memes #humor #fyp #clips" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <h3 class="tiktok-card-title">bro??</h3>
-        </article>
-        <article class="tiktok-card">
-          <div class="tiktok-embed">
-            <iframe height="578" width="325" src="https://www.tiktok.com/player/v1/7656632770646592775?embed_from=webapp_share&amp;music_info=1&amp;description=1&amp;autoplay=1&amp;muted=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" title="JAJAJJAJ #memes #humor #fyp #clips #viral" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <h3 class="tiktok-card-title">JAJAJJAJ</h3>
-        </article>
+          <button class="tiktok-arrow tiktok-arrow-next" type="button" data-tiktok-next aria-label="Ver vídeo siguiente" aria-controls="tiktok-frame">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <p class="tiktok-counter" id="tiktok-counter" aria-live="polite" aria-atomic="true">1 de 3</p>
+        <p class="tiktok-hint">Usa las flechas o desliza para cambiar de vídeo</p>
       </div>
     </section>
 
@@ -104,5 +100,6 @@
     </section>
   </main>
 
+  <script src="tiktok-virales.js" defer></script>
 </body>
 </html>
