@@ -4,32 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071827">
-  <meta name="description" content="Horarios habituales de directos de Gabi Gómez en TikTok.">
-  <title>Horarios de directos | Gabi Gómez</title>
-  <link rel="stylesheet" href="retro.css?v=horarios-20261226">
+  <meta name="description" content="Horarios habituales de directos de Gabi Gómez.">
+  <title>Horarios | Gabi Gómez</title>
+  <link rel="stylesheet" href="retro.css?v=horarios-simple-20261226">
   <style>
-    .schedule-page { padding-top: 138px; padding-bottom: 90px; }
-    .schedule-intro { max-width: 680px; margin-bottom: 30px; }
-    .country-picker { max-width: 520px; padding: 22px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
-    .country-picker label { display: block; margin-bottom: 10px; font-weight: 750; }
-    .country-picker select { width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); background: var(--surface); font: inherit; }
-    .selected-country { margin: 0 0 12px; font-size: 19px; font-weight: 750; }
-    .schedule-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+    .schedule-page { padding-top: 138px; padding-bottom: 80px; }
+    .schedule-intro { margin-bottom: 28px; }
+    .schedule-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
     .schedule-table { width: 100%; border-collapse: collapse; text-align: left; }
-    .schedule-table th, .schedule-table td { padding: 16px 19px; border-bottom: 1px solid var(--line); }
-    .schedule-table th { color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+    .schedule-table th, .schedule-table td { padding: 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .schedule-table th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
     .schedule-table tr:last-child td { border-bottom: 0; }
-    .schedule-table td:nth-child(2) { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .platform { color: var(--accent); font-size: 13px; font-weight: 750; }
-    .schedule-note { margin: 22px 0 0; padding: 17px 19px; border: 1px solid var(--line); border-radius: 16px; color: var(--muted); background: var(--surface); }
-    .discord-card { margin-top: 22px; padding: 26px; border: 1px solid rgba(117,201,243,.3); border-radius: 20px; background: linear-gradient(135deg, rgba(117,201,243,.12), rgba(15,39,59,.82)); }
-    .discord-card h2 { font-size: clamp(25px, 4vw, 34px); }
-    .discord-card p { color: var(--muted); }
-    .discord-card a:not(.button-link) { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-    .page-footer { margin-top: 34px; text-align: center; }
+    .schedule-table td:nth-child(n+2) { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .schedule-note { margin: 18px 0; color: var(--muted); font-size: 14px; }
+    .discord-link { display: inline-flex; margin-top: 8px; }
+    .page-footer { margin-top: 36px; text-align: center; }
     @media (max-width: 620px) {
       .schedule-page { padding-top: 112px; }
-      .schedule-table th, .schedule-table td { padding: 13px 12px; }
+      .schedule-table th, .schedule-table td { padding: 13px 11px; }
+      .schedule-table td:nth-child(n+2) { font-size: 16px; }
     }
   </style>
 </head>
@@ -44,87 +37,30 @@
     <header class="schedule-intro">
       <p class="eyebrow">AGENDA DE DIRECTOS</p>
       <h1>Horarios de <span>stream</span></h1>
-      <p class="section-intro">Consulta los dos directos habituales de TikTok y cambia el país para ver los horarios locales.</p>
+      <p class="section-intro">Estos son los horarios habituales de los directos en TikTok.</p>
     </header>
 
-    <section class="country-picker" aria-label="Seleccionar país">
-      <label for="country-select">🌍 ¿Desde qué país nos ves?</label>
-      <select id="country-select">
-        <option value="es">🇪🇸 España</option>
-        <option value="ar">🇦🇷 Argentina</option>
-        <option value="co">🇨🇴 Colombia</option>
-        <option value="mx">🇲🇽 México (CDMX)</option>
-      </select>
-    </section>
-
-    <p class="selected-country" id="selected-country" aria-live="polite">🇪🇸 Horarios en España</p>
     <div class="schedule-table-wrap">
       <table class="schedule-table">
-        <thead><tr><th>Directo</th><th>Hora local</th><th>Plataforma</th></tr></thead>
+        <thead>
+          <tr><th>País</th><th>Primer directo</th><th>Segundo directo</th></tr>
+        </thead>
         <tbody>
-          <tr><td>Primer directo</td><td id="first-time">17:30</td><td><span class="platform">TikTok</span></td></tr>
-          <tr><td>Segundo directo</td><td id="second-time">03:20</td><td><span class="platform">TikTok</span></td></tr>
+          <tr><td>🇪🇸 España</td><td>17:30</td><td>03:20</td></tr>
+          <tr><td>🇦🇷 Argentina</td><td>12:30</td><td>22:20</td></tr>
+          <tr><td>🇨🇴 Colombia</td><td>10:30</td><td>20:20</td></tr>
+          <tr><td>🇲🇽 México (CDMX)</td><td>09:30</td><td>19:20</td></tr>
         </tbody>
       </table>
     </div>
-    </header>
 
-    <section class="schedule-grid" aria-label="Horarios por país">
-      <article class="country-card">
-        <h2><span aria-hidden="true">🇦🇷</span> Argentina</h2>
-        <div class="slot"><span class="slot-time">12:30</span><span class="platform">TikTok</span></div>
-        <div class="slot"><span class="slot-time">22:20</span><span class="platform">TikTok</span></div>
-      </article>
-      <article class="country-card">
-        <h2><span aria-hidden="true">🇪🇸</span> España</h2>
-        <div class="slot"><span class="slot-time">17:30</span><span class="platform">TikTok</span></div>
-        <div class="slot"><span class="slot-time">03:20</span><span class="platform">TikTok</span></div>
-      </article>
-      <article class="country-card">
-        <h2><span aria-hidden="true">🇨🇴</span> Colombia</h2>
-        <div class="slot"><span class="slot-time">10:30</span><span class="platform">TikTok</span></div>
-        <div class="slot"><span class="slot-time">20:20</span><span class="platform">TikTok</span></div>
-      </article>
-      <article class="country-card">
-        <h2><span aria-hidden="true">🇲🇽</span> México <small style="font-size:13px;font-weight:500;color:var(--muted)">(CDMX)</small></h2>
-        <div class="slot"><span class="slot-time">09:30</span><span class="platform">TikTok</span></div>
-        <div class="slot"><span class="slot-time">19:20</span><span class="platform">TikTok</span></div>
-      </article>
-    </section>
+    <p class="schedule-note">⏰ Los horarios son orientativos y pueden cambiar. El segundo directo es de madrugada y corresponde al día siguiente en España.</p>
 
-    <p class="schedule-note">⏰ Los horarios son orientativos y pueden variar según el día. El segundo directo es de madrugada y corresponde al día siguiente.</p>
+    <a class="button-link discord-link" href="https://discord.gg/2qadAYhHCt" target="_blank" rel="noopener noreferrer">Avisos en Discord ↗</a>
 
-    <section class="discord-card">
-      <p class="eyebrow">PARA NO PERDERTE NINGÚN DIRECTO</p>
-      <h2>¡Activa las notificaciones!</h2>
-      <p>Los directos habituales son en TikTok a las horas indicadas. Los horarios son orientativos y pueden cambiar.</p>
-      <p>Lo más rápido es entrar al <a href="https://discord.gg/2qadAYhHCt" target="_blank" rel="noopener noreferrer">Discord</a> y activar las notificaciones. En el canal <strong>Stream</strong> avisamos cuando empezamos directos en TikTok.</p>
-      <a class="button-link" href="https://discord.gg/2qadAYhHCt" target="_blank" rel="noopener noreferrer">Entrar al Discord ↗</a>
-    </section>
-
-    <footer class="page-footer"><a href="index.html">← Volver a la página principal</a></footer>
+    <footer class="page-footer">
+      <a href="index.html">← Volver al inicio</a>
+    </footer>
   </main>
-
-  <script>
-    const schedules = {
-      es: { name: "España", flag: "🇪🇸", first: "17:30", second: "03:20" },
-      ar: { name: "Argentina", flag: "🇦🇷", first: "12:30", second: "22:20" },
-      co: { name: "Colombia", flag: "🇨🇴", first: "10:30", second: "20:20" },
-      mx: { name: "México (CDMX)", flag: "🇲🇽", first: "09:30", second: "19:20" }
-    };
-    const selector = document.getElementById("country-select");
-    const countryLabel = document.getElementById("selected-country");
-    const firstTime = document.getElementById("first-time");
-    const secondTime = document.getElementById("second-time");
-
-    function updateSchedule() {
-      const country = schedules[selector.value];
-      countryLabel.textContent = country.flag + " Horarios en " + country.name;
-      firstTime.textContent = country.first;
-      secondTime.textContent = country.second;
-    }
-    selector.addEventListener("change", updateSchedule);
-  </script>
-
 </body>
 </html>
