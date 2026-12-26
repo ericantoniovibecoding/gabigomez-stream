@@ -327,3 +327,5 @@ h1 span {
 #apoyo > .support-card { display: flex; width: 100%; max-width: none; box-sizing: border-box; justify-content: center; align-items: center; margin-inline: 0; }
 #apoyo > .support-card > .mp-card { width: auto; align-items: center; text-align: center; }
 #apoyo .mp-mark { justify-content: center; }
+
+#apoyo .payment-alias { font-size: clamp(20px, 2.5vw, 24px); line-height: 1.25; }
