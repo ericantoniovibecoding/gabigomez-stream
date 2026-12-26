@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071827">
+  <meta name="description" content="Horarios habituales de directos de Gabi Gómez en TikTok y Kick.">
+  <title>Horarios de directos | Gabi Gómez</title>
+  <link rel="stylesheet" href="retro.css?v=horarios-20261226">
+  <style>
+    .schedule-page { padding-top: 138px; padding-bottom: 90px; }
+    .schedule-intro { max-width: 680px; margin-bottom: 34px; }
+    .schedule-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .country-card { padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+    .country-card h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 21px; letter-spacing: -.02em; }
+    .country-card h2 span { font-size: 25px; }
+    .slot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+    .slot-time { color: var(--text); font-size: 18px; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .platform { color: var(--accent); font-size: 13px; font-weight: 700; }
+    .schedule-note { margin: 22px 0 0; padding: 17px 19px; border: 1px solid var(--line); border-radius: 16px; color: var(--muted); background: var(--surface); }
+    .discord-card { margin-top: 22px; padding: 26px; border: 1px solid rgba(117,201,243,.3); border-radius: 20px; background: linear-gradient(135deg, rgba(117,201,243,.12), rgba(15,39,59,.82)); }
+    .discord-card h2 { font-size: clamp(25px, 4vw, 34px); }
+    .discord-card p { color: var(--muted); }
+    .discord-card a:not(.button-link) { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .page-footer { margin-top: 34px; text-align: center; }
+    @media (max-width: 620px) {
+      .schedule-grid { grid-template-columns: 1fr; }
+      .schedule-page { padding-top: 112px; }
+      .country-card { padding: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="section-rail" aria-label="Navegación principal">
+    <a href="index.html">Inicio</a>
+    <a href="horarios.html" aria-current="page">Horarios</a>
+    <a href="index.html#redes">Mis redes</a>
+  </nav>
+
+  <main class="page-width schedule-page">
+    <header class="schedule-intro">
+      <p class="eyebrow">AGENDA DE DIRECTOS</p>
+      <h1>Horarios de <span>stream</span></h1>
+      <p class="section-intro">Los directos son por la tarde y noche (horario de Argentina). Aquí tienes las horas orientativas en cada país.</p>
+    </header>
+
+    <section class="schedule-grid" aria-label="Horarios por país">
+      <article class="country-card">
+        <h2><span aria-hidden="true">🇦🇷</span> Argentina</h2>
+        <div class="slot"><span class="slot-time">12:30</span><span class="platform">TikTok</span></div>
+        <div class="slot"><span class="slot-time">19:30</span><span class="platform">Kick</span></div>
+        <div class="slot"><span class="slot-time">22:20</span><span class="platform">TikTok</span></div>
+      </article>
+      <article class="country-card">
+        <h2><span aria-hidden="true">🇪🇸</span> España</h2>
+        <div class="slot"><span class="slot-time">17:30</span><span class="platform">TikTok</span></div>
+        <div class="slot"><span class="slot-time">00:30</span><span class="platform">Kick</span></div>
+        <div class="slot"><span class="slot-time">03:20</span><span class="platform">TikTok</span></div>
+      </article>
+      <article class="country-card">
+        <h2><span aria-hidden="true">🇨🇴</span> Colombia</h2>
+        <div class="slot"><span class="slot-time">10:30</span><span class="platform">TikTok</span></div>
+        <div class="slot"><span class="slot-time">17:30</span><span class="platform">Kick</span></div>
+        <div class="slot"><span class="slot-time">20:20</span><span class="platform">TikTok</span></div>
+      </article>
+      <article class="country-card">
+        <h2><span aria-hidden="true">🇲🇽</span> México <small style="font-size:13px;font-weight:500;color:var(--muted)">(CDMX)</small></h2>
+        <div class="slot"><span class="slot-time">09:30</span><span class="platform">TikTok</span></div>
+        <div class="slot"><span class="slot-time">16:30</span><span class="platform">Kick</span></div>
+        <div class="slot"><span class="slot-time">19:20</span><span class="platform">TikTok</span></div>
+      </article>
+    </section>
+
+    <p class="schedule-note">⏰ Estos horarios son orientativos: no siempre coinciden exactamente y puede haber cambios.</p>
+
+    <section class="discord-card">
+      <p class="eyebrow">PARA NO PERDERTE NINGÚN DIRECTO</p>
+      <h2>¡Activa las notificaciones!</h2>
+      <p>Los horarios de TikTok pueden variar y, algunas veces, también hacemos directos en <a href="https://kick.com/gabigomez" target="_blank" rel="noopener noreferrer">Kick</a>.</p>
+      <p>Lo más rápido es entrar al <a href="https://discord.gg/2qadAYhHCt" target="_blank" rel="noopener noreferrer">Discord</a> y activar las notificaciones. En el canal <strong>Stream</strong> avisamos cuando empezamos directos en TikTok y Kick.</p>
+      <a class="button-link" href="https://discord.gg/2qadAYhHCt" target="_blank" rel="noopener noreferrer">Entrar al Discord ↗</a>
+    </section>
+
+    <footer class="page-footer"><a href="index.html">← Volver a la página principal</a></footer>
+  </main>
+</body>
+</html>
