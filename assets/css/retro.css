@@ -589,3 +589,20 @@ html { scroll-padding-top: 82px; }
 .social-tiktok-secondary { opacity:.88; }
 @media (max-width:520px) { .social-list { grid-template-columns:1fr; } }
 @media (prefers-color-scheme:light) { .social-group-title { color:#17658f; } .social-list .social-card { color:#173449; background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(232,246,253,.96)); border-color:rgba(23,105,150,.16); } .social-card-copy small { color:#587080; } .social-card-tag { background:rgba(20,80,110,.05); } .social-card:hover { color:#102d40; background:#fff; } .social-secondary-title { color:#587080; } }
+
+
+/* Redes en una sola columna, sin descripciones ni etiquetas */
+#redes .social-list { display: flex; flex-direction: column; grid-template-columns: 1fr; gap: 12px; max-width: 560px; }
+#redes .social-list .social-card {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 58px;
+  padding: 16px 20px;
+  color: #eaf6fc;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+#redes .social-list .social-card::before { width: 3px; }
+#redes .social-list .social-card:hover { transform: translateX(3px); }
