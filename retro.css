@@ -538,3 +538,29 @@ html { scroll-padding-top: 82px; }
   background: rgba(117, 201, 243, .11);
   box-shadow: none;
 }
+
+
+/* Tarjeta fotográfica de Colaboraciones: mismo marco que el GIF de Donaciones */
+#colaboraciones .collab-layout { align-items: center; }
+#colaboraciones .section-heading { flex: 1 1 0; min-width: 0; }
+#colaboraciones .collab-photo {
+  flex: 0 1 310px;
+  width: min(42%, 310px);
+  margin: 0;
+  padding: 9px;
+  border: 1px solid rgba(117, 201, 243, .34);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, .045);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .42), 0 0 55px rgba(117, 201, 243, .12);
+  overflow: hidden;
+}
+#colaboraciones .collab-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 19px;
+}
+@media (max-width: 700px) {
+  #colaboraciones .collab-layout { flex-direction: column; align-items: stretch; }
+  #colaboraciones .collab-photo { flex: 0 1 auto; width: min(100%, 310px); align-self: center; }
+}
