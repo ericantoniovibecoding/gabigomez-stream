@@ -525,3 +525,16 @@ html { scroll-padding-top: 82px; }
 @media (prefers-reduced-motion: reduce) {
   .section-rail, .section-rail a, .section-rail a::after { transition: none; }
 }
+
+
+/* Sin subrayado en el índice: solo cambia suavemente el fondo del apartado activo */
+.section-rail a::after,
+.section-rail a[aria-current="location"]::after {
+  display: none !important;
+  content: none !important;
+}
+.section-rail a[aria-current="location"] {
+  color: #d7f1ff;
+  background: rgba(117, 201, 243, .11);
+  box-shadow: none;
+}
