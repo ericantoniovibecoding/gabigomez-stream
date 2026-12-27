@@ -9,10 +9,31 @@
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
 
-  function setActive(sectionId) {
+  if (!sections.length) return;
+
+  function setActiveSection() {
+    const marker = Math.min(window.innerHeight * 0.34, 260);
+    let activeSection = null;
+    let nearestSection = sections[0];
+    let nearestDistance = Infinity;
+
+    sections.forEach((section) => {
+      const rect = section.getBoundingClientRect();
+
+      if (rect.top <= marker && rect.bottom > marker) {
+        activeSection = section;
+      }
+
+      const distance = Math.abs(rect.top - marker);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestSection = section;
+      }
+    });
+
+    const current = activeSection || nearestSection;
     links.forEach((link) => {
-      const active = link.getAttribute("href") === "#" + sectionId;
-      if (active) {
+      if (link.getAttribute("href") === "#" + current.id) {
         link.setAttribute("aria-current", "location");
       } else {
         link.removeAttribute("aria-current");
@@ -21,47 +42,18 @@
   }
 
   if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => {
-          const marker = window.innerHeight * 0.4;
-          return Math.abs(a.boundingClientRect.top - marker) -
-            Math.abs(b.boundingClientRect.top - marker);
-        });
-
-      if (visible[0]) setActive(visible[0].target.id);
-    }, {
+    const observer = new IntersectionObserver(setActiveSection, {
       root: null,
-      rootMargin: "-30% 0px -50% 0px",
+      rootMargin: "-5% 0px -65% 0px",
       threshold: 0
     });
 
     sections.forEach((section) => observer.observe(section));
+  } else {
+    window.addEventListener("scroll", setActiveSection, { passive: true });
+    window.addEventListener("resize", setActiveSection);
   }
 
-  if (sections[0]) setActive(sections[0].id);
-
-  let lastY = window.scrollY;
-  let keepVisibleUntil = 0;
-
-  nav.addEventListener("click", (event) => {
-    if (event.target.closest('a[href^="#"]')) {
-      keepVisibleUntil = performance.now() + 1000;
-      nav.classList.remove("is-hidden");
-    }
-  });
-
-  window.addEventListener("scroll", () => {
-    const currentY = window.scrollY;
-    if (currentY < 70 || performance.now() < keepVisibleUntil ||
-        nav.matches(":hover") || nav.matches(":focus-within")) {
-      nav.classList.remove("is-hidden");
-    } else if (currentY > lastY + 3) {
-      nav.classList.add("is-hidden");
-    } else if (currentY < lastY - 3) {
-      nav.classList.remove("is-hidden");
-    }
-    lastY = currentY;
-  }, { passive: true });
+  setActiveSection();
+  window.addEventListener("hashchange", setActiveSection);
 })();
