@@ -1,6 +1,34 @@
 # Gabi Gómez (@gabigomez_)
 
-Web de presentación de Gabi Gómez, streamer y creador de contenido. Un espacio para descubrir sus redes sociales, contenido y comunidad.
+Web de presentación de Gabi Gómez, streamer y creador de contenido.
+
+## Estructura del proyecto
+
+```text
+.
+├── index.html              # Página principal
+├── apoyo.html              # Redirección a Donaciones
+├── redes.html              # Redirección a Redes
+├── README.md
+└── assets/
+    ├── css/
+    │   ├── retro.css
+    │   └── tiktok-virales.css
+    ├── js/
+    │   ├── section-nav.js
+    │   └── tiktok-virales.js
+    └── images/
+        ├── portrait.webp
+        ├── collaboration.webp
+        └── donation.gif
+```
+
+## Organización
+
+- **HTML:** las páginas principales permanecen en la raíz para mantener la publicación sencilla con GitHub Pages.
+- **CSS:** estilos en `assets/css/`.
+- **JavaScript:** scripts en `assets/js/`.
+- **Imágenes y GIF:** recursos visuales en `assets/images/`.
 
 ## Redes sociales y plataformas
 
