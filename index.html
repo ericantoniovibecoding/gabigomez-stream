@@ -21,8 +21,6 @@
     .schedule-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
     .schedule-card { position:relative; min-width:0; padding:clamp(22px,4vw,32px); overflow:hidden; background:linear-gradient(145deg,rgba(20,48,69,.92),rgba(9,27,43,.94)); border:1px solid rgba(190,228,248,.17); border-radius:24px; box-shadow:0 18px 48px rgba(0,0,0,.2); }
     .schedule-card::after { position:absolute; width:150px; height:150px; right:-72px; top:-78px; content:""; border-radius:50%; background:rgba(117,201,243,.1); filter:blur(2px); }
-    .schedule-icon { display:grid; place-items:center; width:46px; height:46px; margin-bottom:20px; color:#9cddff; background:rgba(117,201,243,.1); border:1px solid rgba(117,201,243,.18); border-radius:15px; }
-    .schedule-icon svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
     .schedule-time { display:block; color:#f8fbff; font-size:clamp(40px,7vw,58px); font-weight:800; letter-spacing:-.055em; line-height:1.1; font-variant-numeric:tabular-nums; }
     .schedule-name { display:block; margin-top:12px; color:#d7eaf5; font-size:15px; font-weight:650; }
     .schedule-caption { margin:5px 0 0; color:#91a9b9; font-size:12px; }
@@ -37,7 +35,6 @@
       .schedule-time { color:#173449; }
       .schedule-name { color:#284d63; }
       .schedule-caption,.schedule-footer { color:#587080; }
-      .schedule-icon { color:#168bc9; }
       .back-link { color:#fff; background:#168bc9; border-color:#168bc9; }
       .back-link:hover { color:#fff; background:#087bb8; border-color:#087bb8; }
     }
@@ -154,21 +151,13 @@
 
         <div class="schedule-grid" aria-label="Horarios semanales de directos">
           <article class="schedule-card">
-            <div class="schedule-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-            </div>
             <time class="schedule-time" datetime="13:00">13:00</time>
             <span class="schedule-name">Directo del mediodía</span>
-            <p class="schedule-caption">☀️ Una pausa para compartir un rato juntos.</p>
           </article>
 
           <article class="schedule-card">
-            <div class="schedule-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/><path d="m16 4 .5 1.5L18 6l-1.5.5L16 8l-.5-1.5L14 6l1.5-.5L16 4Z"/></svg>
-            </div>
             <time class="schedule-time" datetime="23:00">23:00</time>
             <span class="schedule-name">Directo de la noche</span>
-            <p class="schedule-caption">🌙 Cerramos el día en directo.</p>
           </article>
         </div>
 
