@@ -675,3 +675,41 @@ html { scroll-padding-top: 82px; }
 @media (prefers-reduced-motion: reduce) {
   .section-rail .nav-toggle span { transition: none; }
 }
+
+
+/* Botón hamburguesa limpio y anclado a la ventana */
+.section-rail {
+  position: fixed !important;
+  top: 16px !important;
+  right: 16px !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 9999 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none !important;
+}
+.section-rail .nav-toggle {
+  border: 0 !important;
+  outline-offset: 4px;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.section-rail .nav-toggle:hover,
+.section-rail .nav-toggle:focus-visible {
+  background: rgba(117,201,243,.12) !important;
+}
+.section-rail.is-open {
+  padding: 8px !important;
+  border: 1px solid rgba(190,228,248,.14) !important;
+  background: rgba(5,24,40,.94) !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,.24) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+@media (max-width: 560px) {
+  .section-rail { top: 10px !important; right: 10px !important; }
+}
