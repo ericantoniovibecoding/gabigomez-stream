@@ -606,3 +606,72 @@ html { scroll-padding-top: 82px; }
 }
 #redes .social-list .social-card::before { width: 3px; }
 #redes .social-list .social-card:hover { transform: translateX(3px); }
+
+
+/* Menú compacto de tres líneas */
+.section-rail {
+  top: 16px;
+  right: 16px;
+  bottom: auto;
+  left: auto;
+  width: auto;
+  max-width: min(280px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 8px;
+  overflow: visible;
+  border-radius: 16px;
+  transform: none;
+}
+.section-rail .nav-toggle {
+  display: flex;
+  width: 42px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  align-self: flex-end;
+  padding: 8px;
+  color: #d7f1ff;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.section-rail .nav-toggle:hover,
+.section-rail .nav-toggle:focus-visible { background: rgba(117,201,243,.12); }
+.section-rail .nav-toggle span {
+  display: block;
+  width: 21px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.section-rail.is-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.section-rail.is-open .nav-toggle span:nth-child(2) { opacity: 0; }
+.section-rail.is-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.section-rail a {
+  display: none;
+  width: 100%;
+  justify-content: flex-start;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.section-rail.is-open a { display: flex; }
+.section-rail a[aria-current="location"] { background: rgba(117,201,243,.13); }
+.section-rail a::after { display: none !important; }
+@media (max-width: 560px) {
+  .section-rail { top: 10px; right: 10px; left: auto; max-width: min(280px, calc(100vw - 20px)); }
+  .section-rail a { padding: 11px 14px; font-size: 13px; }
+}
+@media (prefers-color-scheme: light) {
+  .section-rail .nav-toggle { color: #173449; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-rail .nav-toggle span { transition: none; }
+}
